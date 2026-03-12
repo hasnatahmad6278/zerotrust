@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Fingerprint, Globe, Monitor, Cpu, ShieldAlert, Loader2, Cloud } from 'lucide-react';
-import axios from 'axios';
 
 const PrivacyAudit = () => {
     const [networkInfo, setNetworkInfo] = useState({});
@@ -11,8 +10,13 @@ const PrivacyAudit = () => {
     useEffect(() => {
         const fetchInfo = async () => {
             try {
-                const response = await axios.get('http://localhost:5005/api/security/ip-check');
-                setNetworkInfo(response.data);
+                // Mocking network info since backend is removed
+                setNetworkInfo({
+                    ip: '192.168.1.100',
+                    isp: 'Local Network',
+                    city: 'Local City',
+                    country: 'US'
+                });
             } catch (error) {
                 console.error("IP check failed", error);
             } finally {

@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShieldAlert, KeyRound, UserCircle } from 'lucide-react';
 import MatrixRain from '../components/MatrixRain';
-import axios from 'axios';
 
 const Login = () => {
     const [username, setUsername] = useState('');
@@ -17,10 +16,11 @@ const Login = () => {
         e.preventDefault();
         setError('');
         setIsLoading(true);
-        try {
-            const res = await axios.post('http://localhost:5005/api/auth/login', { username, password });
-            localStorage.setItem('zeroTrustToken', res.data.token);
-            localStorage.setItem('zeroTrustRole', res.data.role);
+
+        if (username === 'guest' && password === '12345') {
+            // Mocking token and role since API is removed
+            localStorage.setItem('zeroTrustToken', 'mock-token');
+            localStorage.setItem('zeroTrustRole', 'guest');
 
             setIsSuccess(true);
             setIsLoading(false);
@@ -29,7 +29,7 @@ const Login = () => {
             setTimeout(() => {
                 navigate('/dashboard');
             }, 1500);
-        } catch (err) {
+        } else {
             setIsLoading(false);
             setError('ACCESS DENIED. Invalid Credentials.');
         }

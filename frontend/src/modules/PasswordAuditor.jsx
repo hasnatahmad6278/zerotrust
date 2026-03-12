@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, ShieldCheck, Activity, AlertCircle, Loader2 } from 'lucide-react';
-import axios from 'axios';
 
 let zxcvbn;
 try {
@@ -54,15 +53,14 @@ const PasswordAuditor = () => {
     const checkBreach = async () => {
         setChecking(true);
         try {
-            const response = await axios.post('http://localhost:5005/api/security/breach-check',
-                { password },
-                { headers: { Authorization: `Bearer ${localStorage.getItem('zeroTrustToken')}` } }
-            );
-            setBreachStatus(response.data);
+            // Mocking breach check since backend is removed
+            setTimeout(() => {
+                setBreachStatus({ count: 0, error: false });
+                setChecking(false);
+            }, 1000);
         } catch (error) {
             console.error("Breach check failed", error);
             setBreachStatus({ count: 0, error: true });
-        } finally {
             setChecking(false);
         }
     };
